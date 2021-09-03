@@ -80,11 +80,16 @@ wait
 # 'perl -pe' regex replaces line breaks with spaces
 countfiles=`\ls $data.chunk.*.counts | perl -pe 's/\n/ /'`
 
+#exit 0
+
+#cat *.counts command line
+
 # If no 'reducer' executable was provided ...
 if [ $# -eq 3 ]
   then
     # combine all the count files into one
     cat $countfiles > $data.output
+    
 fi
 
 # Otherwise...
@@ -93,6 +98,9 @@ if [ $# -eq 4 ]
     reducer=$4
     ################ YOUR CODE HERE #############
     #Q6c
+    
+    cat $countfiles > $temp.output
+    ./$reducer < $temp.output > $data.output
 
 
     ################# (END YOUR CODE)###########

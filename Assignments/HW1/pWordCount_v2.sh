@@ -66,6 +66,8 @@ for datachunk in $data.chunk.*; do
     # Modify the line from pWordCount_v1.sh, so that  
     # each chunk is individually sorted. 
 
+    ./$mapper  < $datachunk | sort > $datachunk.counts &
+  
     
     ################# (END YOUR CODE)###########
     
@@ -87,6 +89,8 @@ if [ $# -eq 3 ]
   then
     # combine all the count files into one
     cat $countfiles > $data.output
+    $data.output > data/temp2.txt
+    
 fi
 
 # Otherwise...
@@ -98,6 +102,13 @@ if [ $# -eq 4 ]
     # pipe to the reducer script, and redirect to 
     # output file
     
+    #cat $countfiles > $data.output
+    #cat $countfiles | sort -m | sort  > $data.output 
+    cat $countfiles | sort | ./$reducer > $data.output 
+    
+    #cat $countfiles | sort -m | ./$reducer > $data.output
+    
+    #cat $countfiles | sort -m > data/temp.txt
 
 
     ################# (END YOUR CODE)###########

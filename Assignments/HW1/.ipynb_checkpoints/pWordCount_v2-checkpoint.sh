@@ -89,7 +89,7 @@ if [ $# -eq 3 ]
   then
     # combine all the count files into one
     cat $countfiles > $data.output
-    $data.output > data/temp2.txt
+    #$data.output > data/temp2.txt
     
 fi
 

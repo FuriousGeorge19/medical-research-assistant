@@ -102,14 +102,10 @@ if [ $# -eq 4 ]
     # pipe to the reducer script, and redirect to 
     # output file
     
-    #cat $countfiles > $data.output
-    #cat $countfiles | sort -m | sort  > $data.output 
-    cat $countfiles | sort | ./$reducer > $data.output 
+   
+    sort -m $countfiles | ./$reducer > $data.output 
+    #cat $countfiles | sort | ./$reducer > $data.output 
     
-    #cat $countfiles | sort -m | ./$reducer > $data.output
-    
-    #cat $countfiles | sort -m > data/temp.txt
-
 
     ################# (END YOUR CODE)###########
 fi

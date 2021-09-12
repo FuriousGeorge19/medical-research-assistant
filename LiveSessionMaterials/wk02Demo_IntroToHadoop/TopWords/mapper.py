@@ -14,6 +14,7 @@ for line in sys.stdin:
     line = line.strip()
 
 ############ YOUR CODE HERE #########
-
-
+    key, value = line.split()
+    #print(value, "\t", key)
+    print(f'{value}\t{key}')
 ############ (END) YOUR CODE #########

@@ -5,11 +5,12 @@
 
 
 
-<write your description here>
+Mapper script to emit counts for upper and lower case words
 INPUT:
-    <specify record format here>
+    a text file
 OUTPUT:
-    <specify record format here> 
+    upper \t 1
+    lower \t 1
 """
 import re
 import sys
@@ -20,10 +21,11 @@ for line in sys.stdin:
     
     for word in line.split():
         # emit 'upper' or 'lower' as appropriate
+        # uses first letter to determine case of word
         if word[0].isupper():
             print(f"upper\t{1}")
         ############ YOUR CODE HERE #########
-        else:
-            print(f"lower\t{1}")
-        
+        elif word[0].islower():
+            print(f"lower\t{1}")   
+
         ############ (END) YOUR CODE #########

@@ -16,19 +16,22 @@ def getPartitionKey(word,count):
     """
     ############ YOUR CODE HERE ##########
 
-
-
-
+    if count > 8: 
+        return  'B'
+    elif count > 4:
+        return  'C'
+    else:
+        return 'A'
 
 
     
     # provided implementation: (run this first, then make your changes in part e)
-    if word[0] < 'h': 
-        return  'A'
-    elif word[0] < 'p':
-        return  'B'
-    else:
-        return 'C'
+#     if word[0] < 'h': 
+#         return  'A'
+#     elif word[0] < 'p':
+#         return  'B'
+#     else:
+#         return 'C'
     ############ (END) YOUR CODE #########
     
 # read from standard input

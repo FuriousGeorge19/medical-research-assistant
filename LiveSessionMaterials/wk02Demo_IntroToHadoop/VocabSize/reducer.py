@@ -16,9 +16,12 @@ for line in sys.stdin:
     line = line.strip()
 
 ############ YOUR CODE HERE #########
+    key, value = line.split()
+    if key != cur_word:
+        word_count += 1
+        cur_word = key
 
-
-
+print(f'{word_count}')
 
 
 ############ (END) YOUR CODE #########

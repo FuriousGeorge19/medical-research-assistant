@@ -20,4 +20,4 @@ for line in sys.stdin:
     for word in words:
         print(f'{word}\t{1}')
         #print(f'total\t{1}')  # part b/c - UNCOMMENT & MAKE YOUR CHANGE HERE
-
+        print(f'!total\t{1}') 

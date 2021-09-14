@@ -25,6 +25,10 @@ def getPartitionsFromFile(fpath='partitions.txt'):
     with open(fpath,'r') as f:
         vals = f.read()
     partition_cuts = sorted([float(v) for v in vals.split(',')], reverse=True)
+    # partition_cuts are the values we want to use to split the data between partitions
+    # for percentiles, for example, we might use 0.9, 0.8,..., 0.1, 0.0
+    # these are in the file fpath
+    
     
     # use the first N uppercase letters as custom partition keys
     N = len(partition_cuts)
@@ -33,6 +37,8 @@ def getPartitionsFromFile(fpath='partitions.txt'):
 
     return partition_keys, partition_cuts
 
+    # the use of capital letters for partition keys is somewhat arbitrary, but is simple
+    # and probably better than a lot of alternatives
 
 # call your helper function to get partition keys & cutpoints
 pKeys, pCuts = getPartitionsFromFile()
@@ -47,7 +53,9 @@ for line in sys.stdin:
             print(f"{key}\t{word}\t{freq}") 
             break                                                           
 
-
+# NOTHING I'VE READ IN THE MAPPER SEEMS TO MAKE USE OF THE HASH FUNCTION
+# THE MAPPER SEEMS TO JUST ASSIGN THE RIGHT NUMBER OF KEYS GIVEN THE NUMBER OF
+# DESIRED CUTPOINTS
 
     
     

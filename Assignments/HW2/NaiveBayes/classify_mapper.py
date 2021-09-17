@@ -53,9 +53,40 @@ for line in sys.stdin:
     # TIP: try using MODEL.get(word, (0,0)) to access the tuple 
     # of log probabilities without throwing a KeyError!
 
-
-
-
+    # words contains the words in the document. we will loop through them. 
+        # on each loop, we'll use the word to look up the conditional prob tuple in MODEL
+        # if it's not there, we ignore
+        # if it's there we add the values to logpHam/logpSpam
+            # if it's not, we ignore it
+    # when we exit the loop, make the pred_class whichever class has the higher probability        
+    # if there's a tie, we should use the ClassPriors to break the tie
+    
+    logpHam, logpSpam = 0, 0
+    
+    for word in words:
+        cp_0, cp_1 = MODEL.get(word, (0,0))
+        if (cp_0 == 0) and (cp_1 == 0):
+            continue
+        else:
+            logpHam += cp_0
+            logpSpam += cp_1
+            
+    # add the prior probabilities
+    logpHam += MODEL['ClassPriors'][0]
+    logpSpam += MODEL['ClassPriors'][1]
+    
+    
+    if logpSpam > logpHam:
+        pred_class = 1
+    elif logpHam > logpSpam:
+        pred_class = 0
+    else:
+        # in case of a tie
+        if MODEL['ClassPriors'][0] > MODEL['ClassPriors'][1]:
+            pred_class = 0
+        else:
+            pred_class = 1
+  
 
     ################# (END) YOUR CODE ##############
     

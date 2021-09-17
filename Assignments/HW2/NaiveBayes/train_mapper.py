@@ -5,7 +5,8 @@ INPUT:
     DocID \t true_class \t subject \t body                
 OUTPUT:                                                   
     partitionKey \t word \t class0_partialCount,class1_partialCount       
-    
+
+NOTE THE COMMA RATHER THAN THE A \t BETWEEN THE 2 COUNTS    
 
 Instructions:
     You know what this script should do, go for it!
@@ -51,6 +52,47 @@ import os
 #################### YOUR CODE HERE ###################
 
 
+if os.getenv('mapreduce_job_reduces') == None:
+    N = 1
+else:
+    N = int(os.getenv('mapreduce_job_reduces'))
+    
+
+# helper functions
+def makeIndex(key, num_reducers = N):
+    """
+    Mimic the Hadoop string-hash function.
+    
+    key             the key that will be used for partitioning
+    num_reducers    the number of reducers that will be configured
+    """
+    byteof = lambda char: int(format(ord(char), 'b'), 2)
+    current_hash = 0
+    for c in key:
+        current_hash = (current_hash * 31 + byteof(c))
+    return current_hash % num_reducers
+
+# helper function
+def makeKeyFile(num_reducers = N):
+    KEYS = list(map(chr, range(ord('A'), ord('Z')+1)))[:num_reducers]
+    partition_keys = sorted(KEYS, key=lambda k: makeIndex(k,num_reducers))
+
+    return partition_keys
+
+
+# call your helper function to get partition keys
+pKeys = makeKeyFile()
+
+def makePartitionFile():
+    # returns a list of split points
+    return [20,10,0]
+
+pFile = makePartitionFile()
+
+
+# REPLACE KEYS ABOVE IN MAKEKEYFILE W/THIS
+# KEYS = ["P" + str(x) for  x in range(0, num_reducers)]
+# KEYS
 
 
 
@@ -66,18 +108,59 @@ import os
 
 
 
+################# PARTITION STUFF ABOVE
+
+# loop through lines in training data
+
+# variables for collecting total word and document count per class
+wc_0, wc_1 = 0, 0
+dc_0, dc_1 = 0, 0
+
+for line in sys.stdin:
+    
+    # parse input and tokenize
+    docID, _class, subject, body = line.lower().split('\t')
+    words = re.findall(r'[a-z]+', subject + ' ' + body)
+    
+    # increment word and document count for proper class
+    if _class == "0":
+        dc_0 += 1
+        wc_0 += len(words)
+    else:
+        dc_1 += 1
+        wc_1 += len(words)
+
+        
+    # process words in document   
+    for word in words: 
+        pkey = "D10"
+        
+        if _class == "0":
+            print(f"{pkey}\t{word}\t{0},{1}")
+        else:
+            print(f"{pkey}\t{word}\t{1},{0}")
+        
+    
+print(f"{pkey}\t!wc\t{wc_0},{wc_1}") 
+print(f"{pkey}\t!dc\t{dc_0},{dc_1}") 
+    
+# DON'T FORGET TO SEND dc_0, dc_1, wc_0 and wc_1 to ALL partitions
+# ABOVE IS JUST A TEST TO MAKE SURE THE SUMS WORK
 
 
 
 
 
+# WHAT I EXPECT TO OUTPUT
+# pkey   word    class_0     class_1
+#    A   foot      1        0
+#    A   foot      0        1
 
+# THESE GO TO ALL THE PARTITIONS
+# TWC     575      897
+#  DC      30       47
 
-
-
-
-
-
+#print(f"{docID}\t{_class}\t{logpHam}\t{logpSpam}\t{pred_class}")
 
 
 

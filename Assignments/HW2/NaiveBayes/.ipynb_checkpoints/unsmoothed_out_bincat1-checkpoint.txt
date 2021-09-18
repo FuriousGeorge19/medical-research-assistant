@@ -1,0 +1,1 @@
+-rw-r--r--   1 root supergroup         92 2021-09-18 08:04 /user/root/HW2/unsmoothed-output/part-00000

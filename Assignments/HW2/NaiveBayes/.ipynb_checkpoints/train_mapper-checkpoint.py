@@ -53,7 +53,7 @@ import os
 
 
 if os.getenv('mapreduce_job_reduces') == None:
-    N = 1
+    N = 1  #CHANGE BACK TO 1!
 else:
     N = int(os.getenv('mapreduce_job_reduces'))
     
@@ -74,7 +74,7 @@ def makeIndex(key, num_reducers = N):
 
 # helper function
 def makeKeyFile(num_reducers = N):
-    KEYS = list(map(chr, range(ord('A'), ord('Z')+1)))[:num_reducers]
+    KEYS = ["P" + str(x) for  x in range(0, num_reducers)]
     partition_keys = sorted(KEYS, key=lambda k: makeIndex(k,num_reducers))
 
     return partition_keys
@@ -83,26 +83,22 @@ def makeKeyFile(num_reducers = N):
 # call your helper function to get partition keys
 pKeys = makeKeyFile()
 
-def makePartitionFile():
-    # returns a list of split points
-    return [20,10,0]
+# def makePartitionFile():
+#     # returns a list of split points
+#     return [20,10,0]
 
-pFile = makePartitionFile()
-
-
-# REPLACE KEYS ABOVE IN MAKEKEYFILE W/THIS
-# KEYS = ["P" + str(x) for  x in range(0, num_reducers)]
-# KEYS
+#pFile = makePartitionFile()
 
 
 
+# for line in sys.stdin: 
+#     line = line.strip()
+#     key,value = line.split('\t')
 
-
-
-
-
-
-
+#     for idx in range(N):
+#         if float(key) > pFile[idx]:
+#             print(str(pKeys[idx])+"\t"+key+"\t"+value)
+#             break
 
 
 
@@ -115,40 +111,50 @@ pFile = makePartitionFile()
 # variables for collecting total word and document count per class
 wc_0, wc_1 = 0, 0
 dc_0, dc_1 = 0, 0
+tab = '\t'
 
 for line in sys.stdin:
     
     # parse input and tokenize
-    docID, _class, subject, body = line.lower().split('\t')
+    docID, _class, subject, body = line.lower().strip().split('\t')
     words = re.findall(r'[a-z]+', subject + ' ' + body)
     
     # increment word and document count for proper class
     if _class == "0":
         dc_0 += 1
-        wc_0 += len(words)
-    else:
+        #wc_0 += len(words)
+    elif _class == "1":
         dc_1 += 1
-        wc_1 += len(words)
+        #wc_1 += len(words)
 
         
     # process words in document   
     for word in words: 
-        pkey = "D10"
+        pkey = pKeys[makeIndex(word)]
         
         if _class == "0":
-            print(f"{pkey}\t{word}\t{0},{1}")
-        else:
-            print(f"{pkey}\t{word}\t{1},{0}")
-        
-    
-print(f"{pkey}\t!wc\t{wc_0},{wc_1}") 
-print(f"{pkey}\t!dc\t{dc_0},{dc_1}") 
-    
-# DON'T FORGET TO SEND dc_0, dc_1, wc_0 and wc_1 to ALL partitions
-# ABOVE IS JUST A TEST TO MAKE SURE THE SUMS WORK
+            wc_0 += 1
+            #print(f'{pkey}{tab}{word}{tab}{1},{0}')
+            print(f"{pkey}" + "\t" + f"{word}" + "\t" + f"{1}" + "," + f"{0}")
+        elif _class == "1":
+            wc_1 += 1
+            #print(f'{pkey}{tab}{word}{tab}{0},{1}')
+            print(f"{pkey}" + "\t" + f"{word}" + "\t" + f"{0}" + "," + f"{1}")
 
 
+# create special case for ClassPriors. Send to a single partition w/0 values. 
+word = "classpriors"
+pkey = pKeys[makeIndex(word)]
+print(f"{pkey}" + "\t" + f"{word}" + "\t" + f"{0}" + "," + f"{0}")
 
+
+# SEND WORD AND DOCUMENT COUNTS FOR BOTH TOTALS TO ALL PARTITIONS
+for p in pKeys:
+    #print(f'{p}\t!wc\t{wc_0},{wc_1}') 
+    #print(f'{p}\t!dc\t{dc_0},{dc_1}') 
+
+    print(f"{p}" + "\t" + "!wc" + "\t" + f"{wc_0}" + "," + f"{wc_1}")
+    print(f"{p}" + "\t" + "!dc" + "\t" + f"{dc_0}" + "," + f"{dc_1}")
 
 
 # WHAT I EXPECT TO OUTPUT

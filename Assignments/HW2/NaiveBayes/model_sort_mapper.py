@@ -14,7 +14,10 @@ import sys
 for line in sys.stdin:
     word, payload = line.split()
     ham_cProb, spam_cProb = payload.strip().split(',')[2:]
-    
+
+    ham_cProb = float(ham_cProb)
+    spam_cProb = float(spam_cProb)
+
     if word != "ClassPriors":
-        print(f"{word}\t{payload}\tham\t{ham_cProb}")
-        print(f"{word}\t{payload}\tspam\t{spam_cProb}")
+        print(f"{word}\t{payload}\tham\t{ham_cProb:.12f}")
+        print(f"{word}\t{payload}\tspam\t{spam_cProb:.12f}")

@@ -7,6 +7,7 @@ P0	chinese	0,1
 P0	chinese	0,1
 P0	chinese	0,1
 P0	chinese	1,0
+P0	classpriors	0,0
 P0	japan	1,0
 P0	macao	0,1
 P0	shanghai	0,1

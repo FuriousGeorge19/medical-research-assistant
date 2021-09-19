@@ -116,7 +116,8 @@ tab = '\t'
 for line in sys.stdin:
     
     # parse input and tokenize
-    docID, _class, subject, body = line.lower().strip().split('\t')
+    #docID, _class, subject, body = line.lower().strip().split('\t')
+    docID, _class, subject, body = line.lower().split('\t')
     words = re.findall(r'[a-z]+', subject + ' ' + body)
     
     # increment word and document count for proper class

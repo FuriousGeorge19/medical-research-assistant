@@ -68,7 +68,7 @@ for line in sys.stdin:
 accuracy = (TP + TN)/float(TP + TN + FP + FN)
 recall = TP/float(TP + FN)
 precision = TP/float(TP + FP)
-if TP == 1:
+if TP == 0:
     f_score = "Undefined"
 else:
     f_score = TP/float(TP + 0.5*(FP + FN))

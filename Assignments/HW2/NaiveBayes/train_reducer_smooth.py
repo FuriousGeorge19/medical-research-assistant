@@ -54,7 +54,6 @@ for line in sys.stdin:
     # the next word
     c_0, c_1 = map(int, payload.split(','))
 
-    # sys.stderr.write(f'reporter:counter:MyCounters,{part},1\n')  
     
     # tally counts from current key                
     if key == cur_word:                             
@@ -88,7 +87,7 @@ for line in sys.stdin:
                                                     
 ## don't forget the last record!     
 
-#print(f'{cur_word}\t{word_0},{word_1},{word_0/float(wc_0)},{word_1/float(wc_1)}') 
+
 print(f'{cur_word}\t{word_0},{word_1},{(word_0 + 1)/(float(wc_0) + V)},{(word_1 + 1)/(float(wc_1) + V)}') 
 
 

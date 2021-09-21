@@ -51,7 +51,7 @@ import os
 
 #################### YOUR CODE HERE ###################
 
-
+# grab # of reducers from the environment
 if os.getenv('mapreduce_job_reduces') == None:
     N = 1  #CHANGE BACK TO 1!
 else:
@@ -72,35 +72,15 @@ def makeIndex(key, num_reducers = N):
         current_hash = (current_hash * 31 + byteof(c))
     return current_hash % num_reducers
 
-# helper function
+# helper function (modified to create P0, P1,...P[N-1] keys, where N is # of reducers)
 def makeKeyFile(num_reducers = N):
     KEYS = ["P" + str(x) for  x in range(0, num_reducers)]
     partition_keys = sorted(KEYS, key=lambda k: makeIndex(k,num_reducers))
 
     return partition_keys
 
-
 # call your helper function to get partition keys
 pKeys = makeKeyFile()
-
-# def makePartitionFile():
-#     # returns a list of split points
-#     return [20,10,0]
-
-#pFile = makePartitionFile()
-
-
-
-# for line in sys.stdin: 
-#     line = line.strip()
-#     key,value = line.split('\t')
-
-#     for idx in range(N):
-#         if float(key) > pFile[idx]:
-#             print(str(pKeys[idx])+"\t"+key+"\t"+value)
-#             break
-
-
 
 
 
@@ -111,12 +91,10 @@ pKeys = makeKeyFile()
 # variables for collecting total word and document count per class
 wc_0, wc_1 = 0, 0
 dc_0, dc_1 = 0, 0
-tab = '\t'
 
 for line in sys.stdin:
     
     # parse input and tokenize
-    #docID, _class, subject, body = line.lower().strip().split('\t')
     docID, _class, subject, body = line.lower().split('\t')
     words = re.findall(r'[a-z]+', subject + ' ' + body)
     
@@ -135,15 +113,14 @@ for line in sys.stdin:
         
         if _class == "0":
             wc_0 += 1
-            #print(f'{pkey}{tab}{word}{tab}{1},{0}')
             print(f"{pkey}" + "\t" + f"{word}" + "\t" + f"{1}" + "," + f"{0}")
         elif _class == "1":
             wc_1 += 1
-            #print(f'{pkey}{tab}{word}{tab}{0},{1}')
             print(f"{pkey}" + "\t" + f"{word}" + "\t" + f"{0}" + "," + f"{1}")
 
 
-# create special case for ClassPriors. Send to a single partition w/0 values. 
+# create special case for ClassPriors. Send to a single partition w/0 values.
+# reducer will only output 'ClassPriors' in the reducer that receives 'classpriors'
 word = "classpriors"
 pkey = pKeys[makeIndex(word)]
 print(f"{pkey}" + "\t" + f"{word}" + "\t" + f"{0}" + "," + f"{0}")
@@ -151,11 +128,11 @@ print(f"{pkey}" + "\t" + f"{word}" + "\t" + f"{0}" + "," + f"{0}")
 
 # SEND WORD AND DOCUMENT COUNTS FOR BOTH TOTALS TO ALL PARTITIONS
 for p in pKeys:
-    #print(f'{p}\t!wc\t{wc_0},{wc_1}') 
-    #print(f'{p}\t!dc\t{dc_0},{dc_1}') 
-
     print(f"{p}" + "\t" + "!wc" + "\t" + f"{wc_0}" + "," + f"{wc_1}")
     print(f"{p}" + "\t" + "!dc" + "\t" + f"{dc_0}" + "," + f"{dc_1}")
+
+
+#################### (END) YOUR CODE ###################
 
 
 # WHAT I EXPECT TO OUTPUT
@@ -166,9 +143,3 @@ for p in pKeys:
 # THESE GO TO ALL THE PARTITIONS
 # TWC     575      897
 #  DC      30       47
-
-#print(f"{docID}\t{_class}\t{logpHam}\t{logpSpam}\t{pred_class}")
-
-
-
-#################### (END) YOUR CODE ###################

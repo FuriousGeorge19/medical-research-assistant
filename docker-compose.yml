@@ -1,30 +1,21 @@
 version: '3'
 services:
-  quickstart.cloudera:
-    image: w261/w261-environment
+  spark:
+    image: jupyter/pyspark-notebook
     hostname: docker.w261
     privileged: true
-    command: bash -c "/root/start-notebook.sh;/usr/bin/docker-quickstart"
+    user: root
+    environment:
+      - NB_USER=joemirza
+      - CHOWN_HOME=yes
+      - GRANT_SUDO=yes
+      - NB_UID=1001
+      - NB_GID=1002
+    command: bash -c "start.sh jupyter lab --ServerApp.token='' --ServerApp.authenticate_prometheus=False --ServerApp.port=8889"
     ports:
-      - "8888:8888"   # Hue server
-      - "8889:8889"   # jupyter
-      - "10020:10020" # mapreduce job history server
-      - "8022:22"     # ssh
-      - "7180:7180"   # Cloudera Manager
-      - "11000:11000" # Oozie
-      - "50070:50070" # HDFS REST Namenode
-      - "50075:50075" # hdfs REST Datanode
-      - "8088:8088"   # yarn resource manager webapp address
-      - "19888:19888" # mapreduce job history webapp address
-      - "8983:8983"   # Solr console
-      - "8032:8032"   # yarn resource manager access
-      - "8042:8042"   # yarn node manager
-      - "60010:60010" # hbase
-      - "8080:8080"   # Hadoop Job Tracker
-      - "4040:4040"   # Spark UI
-      - "4041:4041"   # Spark UI
-      - "4042:4042"   # Spark UI
+      - "8889:8889"
+      - "4040:4040"
     tty: true
     stdin_open: true
-    volumes: 
-      - .:/media/notebooks
+    volumes:
+      - .:/home/joemirza

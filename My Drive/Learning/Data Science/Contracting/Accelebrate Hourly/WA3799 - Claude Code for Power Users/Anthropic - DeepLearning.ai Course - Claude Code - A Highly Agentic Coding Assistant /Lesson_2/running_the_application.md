@@ -8,7 +8,7 @@ This guide will walk you through setting up and running the Course Materials RAG
 
 Before you start, ensure you have:
 
-- **Python 3.13+** installed
+- **Python 3.10+** installed
 - **uv** (Python package manager) - [Installation Guide](https://docs.astral.sh/uv/)
 - **Anthropic API Key** - [Get one here](https://console.anthropic.com/)
 - **Git Bash** (Windows users) - [Download here](https://git-scm.com/downloads/win)

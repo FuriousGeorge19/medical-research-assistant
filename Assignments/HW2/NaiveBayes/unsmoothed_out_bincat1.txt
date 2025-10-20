@@ -1,0 +1,7 @@
+P0	!dc	0,2	
+P0	!dc	1,1	
+P0	!wc	3,2	
+P0	!wc	0,6	
+P0	beijing	0,1	
+P0	japan	1,0	
+P0	tokyo	1,0	

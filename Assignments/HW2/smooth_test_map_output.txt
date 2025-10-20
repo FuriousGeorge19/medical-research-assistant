@@ -1,0 +1,17 @@
+P1	chinese	0,1
+P1	beijing	1,0
+P1	shanghai	1,0
+P1	beijing	0,1
+P1	tokyo	1,0
+P1	macao	0,1
+P1	chinese	1,0
+P1	franklin	1,0
+P1	beijing	1,0
+P1	chinese	0,1
+P1	!wc	8,7
+P1	shanghai	0,1
+P1	chinese	1,0
+P1	macao	0,1
+P1	tokyo	1,0
+P1	chinese	0,1
+P1	!dc	1,0

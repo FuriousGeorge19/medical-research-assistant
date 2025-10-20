@@ -1,0 +1,122 @@
+#!/usr/bin/env python
+
+"""
+Reducer aggregates word counts by class and emits frequencies.
+
+INPUT:
+    partitionKey \t word \t class0_partialCount,class1_partialCount  
+    secondary input file vocab_size.txt which contains a single integer for smoothing
+OUTPUT:
+    word, word_count_class_0, word_count_class_1, conditional_prob_class_0, conditional_prob_class_1
+    
+Instructions:
+    Again, you are free to design a solution however you see 
+    fit as long as your final model meets our required format
+    for the inference job we designed in Question 8. Please
+    comment your code clearly and concisely.
+    
+    A few reminders: 
+    1) Don't forget to emit Class Priors (with the right key).
+    2) In python2: 3/4 = 0 and 3/float(4) = 0.75
+"""
+
+
+import os
+import sys      
+import re
+import numpy as np  
+
+#################### YOUR CODE HERE ###################
+
+
+# read in vocabulary size
+with open('vocab_size.txt', 'r') as f:
+    V = int(f.read())
+
+# initialize trackers
+cur_word = None
+# counts for current words
+word_0, word_1 = 0, 0
+# class word count totals from summing !wc, for denominator of frequencies
+wc_0, wc_1 = 0, 0
+# document count totals for producing class priors
+dc_0, dc_1 = 0, 0
+
+# read input key-value pairs from standard input
+for line in sys.stdin:
+
+    
+
+    # key is the next word read
+    
+    pkey, key, payload = line.lower().strip().split('\t')
+    # make sure to convert string payload to integers. There are word counts for
+    # the next word
+    c_0, c_1 = map(int, payload.split(','))
+
+    
+    # tally counts from current key                
+    if key == cur_word:                             
+        word_0, word_1 =  word_0 + c_0, word_1 + c_1
+    
+    # if new key
+    else:                                           
+        # store word count total                    
+        if key == '!wc':                    
+            wc_0, wc_1 = wc_0 + c_0,  wc_1 + c_1
+        
+        if key == '!dc':
+            dc_0, dc_1 = dc_0 + c_0,  dc_1 + c_1
+
+        if cur_word == "!dc" and key != "!dc":
+            dc_0, dc_1 = word_0, word_1
+
+        if cur_word == "!wc" and key != "!wc":
+            wc_0, wc_1 = word_0, word_1
+            
+        if cur_word == "classpriors" and key != "classpriors":
+            print(f'ClassPriors\t{dc_0},{dc_1},{dc_0/float(dc_0 + dc_1)},{dc_1/float(dc_0 + dc_1)}')       
+
+
+        # emit word frequency                   
+        if cur_word and cur_word != '!wc' and cur_word != '!dc' and cur_word != "classpriors":       
+            print(f'{cur_word}\t{word_0},{word_1},{(word_0 + 1)/(float(wc_0) + V)},{(word_1 + 1)/(float(wc_1) + V)}') 
+
+        # and start a new tally                     
+        cur_word, word_0, word_1  = key, c_0, c_1      
+                                                    
+## don't forget the last record!     
+
+
+print(f'{cur_word}\t{word_0},{word_1},{(word_0 + 1)/(float(wc_0) + V)},{(word_1 + 1)/(float(wc_1) + V)}') 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#################### (END) YOUR CODE ###################
